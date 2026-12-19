@@ -5,6 +5,10 @@ FROM runpod/worker-comfyui:5.10.0-base
 ADD --checksum=sha256:717923c19b3f4bbf5250b728f1fa6b2cb72a33aed1d236ea9caf0e21ad943e5f \
     https://huggingface.co/Bingsu/adetailer/resolve/53cc19de382014514d9d4038601d261a7faa9b7b/face_yolov8m.pt \
     /comfyui/models/ultralytics/bbox/face_yolov8m.pt
+
+ADD --checksum=sha256:70b540063fbc385736d8258970744a4afbc4cbf7932134bae3b24cdadeadec06 \
+    https://huggingface.co/Bingsu/adetailer/resolve/53cc19de382014514d9d4038601d261a7faa9b7b/hand_yolov8s.pt \
+    /comfyui/models/ultralytics/bbox/hand_yolov8s.pt
 RUN cd /comfyui/custom_nodes \
     && git clone -q https://github.com/ltdrdata/ComfyUI-Impact-Pack comfyui-impact-pack \
     && git -C comfyui-impact-pack checkout -q cefd6ec120317b39b02d7ee441dca09b431014a7 \
@@ -53,6 +57,14 @@ ADD --checksum=sha256:4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9
     https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth \
     /comfyui/models/upscale_models/RealESRGAN_x4plus.pth
 
+ADD --checksum=sha256:a5812231fc936b42af08a5edba784195495d303d5b3248c24489ef0c4021fe01 \
+    https://huggingface.co/uwg/upscaler/resolve/main/ESRGAN/4x-UltraSharp.pth \
+    /comfyui/models/upscale_models/4x-UltraSharp.pth
+
+ADD --checksum=sha256:c2a1a3eaa13d4c107dc7e00c3fe830cab427aa026362740ea094745b3422a331 \
+    https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0/resolve/main/Illustrious-XL-v2.0.safetensors \
+    /comfyui/models/checkpoints/illustrious-xl-v2.0.safetensors
+
 # LoRAs for Anima; files are identical to the authors' releases on Civitai (2540444, 2620171).
 ADD --checksum=sha256:db5b2dcc4e1afa215058b7a85fb9377124c2e9aabd48c25e595af7199207c299 \
     https://huggingface.co/LyliaEngine/anima-highres-aesthetic-boost/resolve/cad5edba32e050e8d654f3bbfe5424dc086d912e/anima-highres-aesthetic-boost.safetensors \
@@ -60,3 +72,12 @@ ADD --checksum=sha256:db5b2dcc4e1afa215058b7a85fb9377124c2e9aabd48c25e595af71992
 ADD --checksum=sha256:aaaca6107e97bf98d03482464583a0d89fbf14acec8e01685682f11a02915d22 \
     https://huggingface.co/Sybamboo/anima-detail-tweaker-backup/resolve/26d42bde3fb67d621229bbb2975c8c2f725b995a/loras/anima_context_detailer_base10.safetensors \
     /comfyui/models/loras/anima_context_detailer_base10.safetensors
+
+# SDXL detail and film-grain LoRAs (Detail Tweaker XL, FilmGrain.Redmond).
+ADD --checksum=sha256:0d9bd1b873a7863e128b4672e3e245838858f71469a3cec58123c16c06f83bd7 \
+    https://civitai.com/api/download/models/135867?fileId=99264 \
+    /comfyui/models/loras/add-detail-xl.safetensors
+
+ADD --checksum=sha256:1a49e40a374321e27f74b18139941107120eb43c95c0923cc204b9be675fade4 \
+    https://civitai.com/api/download/models/263072?fileId=204606 \
+    /comfyui/models/loras/film-grain-redmond.safetensors
