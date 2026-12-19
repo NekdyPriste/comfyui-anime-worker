@@ -6,3 +6,4 @@ RunPod Serverless worker: `worker-comfyui` s modely přímo v image, takže nepo
 - `dreamshaper-xl-turbo`: DreamShaper XL v2.1 Turbo
 - `realvis-xl`: RealVisXL V5.0
 - upscalery RealESRGAN x4plus a x4plus anime 6B
+- detektor obličejů face_yolov8m a uzly Impact Pack (FaceDetailer)

@@ -20,3 +20,15 @@ ADD --checksum=sha256:6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5
 ADD --checksum=sha256:4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1 \
     https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth \
     /comfyui/models/upscale_models/RealESRGAN_x4plus.pth
+
+ADD --checksum=sha256:717923c19b3f4bbf5250b728f1fa6b2cb72a33aed1d236ea9caf0e21ad943e5f \
+    https://huggingface.co/Bingsu/adetailer/resolve/53cc19de382014514d9d4038601d261a7faa9b7b/face_yolov8m.pt \
+    /comfyui/models/ultralytics/bbox/face_yolov8m.pt
+
+# Face detection and repair (FaceDetailer). The marker file skips an unused 375 MB model.
+RUN touch /comfyui/custom_nodes/skip_download_model \
+    && comfy-node-install comfyui-impact-pack@9.6.1 comfyui-impact-subpack@1.3.6
+
+# Fails the build if the nodes do not load, the detector cannot run, or torch was replaced.
+COPY check_nodes.py /tmp/check_nodes.py
+RUN python /tmp/check_nodes.py
