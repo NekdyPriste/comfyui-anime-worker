@@ -1,4 +1,8 @@
-# ComfyUI anime worker
+# ComfyUI worker
 
-RunPod Serverless worker: `worker-comfyui` s modelem Illustrious XL v1.0 a upscalerem
-RealESRGAN x4plus anime 6B přímo v image, takže nepotřebuje Network Volume.
+RunPod Serverless worker: `worker-comfyui` s modely přímo v image, takže nepotřebuje Network Volume.
+
+- `illustrious-xl`: Illustrious XL v1.0
+- `dreamshaper-xl-turbo`: DreamShaper XL v2.1 Turbo
+- `realvis-xl`: RealVisXL V5.0
+- upscaler RealESRGAN x4plus anime 6B

@@ -8,3 +8,11 @@ ADD --checksum=sha256:735cf3fefcbdc4f7817f53247e38b836ffd27c7641af6d8daa21d24524
 ADD --checksum=sha256:f872d837d3c90ed2e05227bed711af5671a6fd1c9f7d7e91c911a61f155e99da \
     https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth \
     /comfyui/models/upscale_models/RealESRGAN_x4plus_anime_6B.pth
+
+ADD --checksum=sha256:4496b36d48bfd7cfe4e5dbce3485db567bcefa2bef7238d290dbd45612125083 \
+    https://huggingface.co/Lykon/dreamshaper-xl-v2-turbo/resolve/f70ad5bce436c640d23fc02cd0a6ccc787280b6e/DreamShaperXL_Turbo_v2_1.safetensors \
+    /comfyui/models/checkpoints/dreamshaper-xl-turbo.safetensors
+
+ADD --checksum=sha256:6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80 \
+    https://huggingface.co/SG161222/RealVisXL_V5.0/resolve/ac93e0dda1f6d448cae19bbfab8c5e720a5e48bc/RealVisXL_V5.0_fp16.safetensors \
+    /comfyui/models/checkpoints/realvis-xl.safetensors
