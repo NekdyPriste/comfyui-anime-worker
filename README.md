@@ -7,3 +7,4 @@ RunPod Serverless worker: `worker-comfyui` s modely přímo v image, takže nepo
 - `realvis-xl`: RealVisXL V5.0
 - upscalery RealESRGAN x4plus a x4plus anime 6B
 - detektor obličejů face_yolov8m a uzly Impact Pack (FaceDetailer)
+- LoRA pro Animu: Highres/Aesthetic Boost a Detail Tweaker

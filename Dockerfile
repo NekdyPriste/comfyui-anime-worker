@@ -48,3 +48,11 @@ ADD --checksum=sha256:6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5
 ADD --checksum=sha256:4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1 \
     https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth \
     /comfyui/models/upscale_models/RealESRGAN_x4plus.pth
+
+# LoRAs for Anima; files are identical to the authors' releases on Civitai (2540444, 2620171).
+ADD --checksum=sha256:db5b2dcc4e1afa215058b7a85fb9377124c2e9aabd48c25e595af7199207c299 \
+    https://huggingface.co/LyliaEngine/anima-highres-aesthetic-boost/resolve/cad5edba32e050e8d654f3bbfe5424dc086d912e/anima-highres-aesthetic-boost.safetensors \
+    /comfyui/models/loras/anima-highres-aesthetic-boost.safetensors
+ADD --checksum=sha256:aaaca6107e97bf98d03482464583a0d89fbf14acec8e01685682f11a02915d22 \
+    https://huggingface.co/Sybamboo/anima-detail-tweaker-backup/resolve/26d42bde3fb67d621229bbb2975c8c2f725b995a/loras/anima_context_detailer_base10.safetensors \
+    /comfyui/models/loras/anima_context_detailer_base10.safetensors
