@@ -2,7 +2,7 @@
 
 RunPod Serverless worker: `worker-comfyui` s modely přímo v image, takže nepotřebuje Network Volume.
 
-- `illustrious-xl`: Illustrious XL v1.0
+- `anima-turbo-v1.2`: Anima Turbo (nekomerční licence CircleStone Labs)
 - `dreamshaper-xl-turbo`: DreamShaper XL v2.1 Turbo
 - `realvis-xl`: RealVisXL V5.0
 - upscalery RealESRGAN x4plus a x4plus anime 6B

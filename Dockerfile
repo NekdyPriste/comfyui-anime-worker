@@ -20,10 +20,18 @@ RUN cd /comfyui/custom_nodes \
 COPY check_nodes.py /tmp/check_nodes.py
 RUN /opt/venv/bin/python /tmp/check_nodes.py
 
-# Names match ckpt_name / model_name in the client's workflows.
-ADD --checksum=sha256:735cf3fefcbdc4f7817f53247e38b836ffd27c7641af6d8daa21d245242cb4bd \
-    https://huggingface.co/OnomaAIResearch/Illustrious-XL-v1.0/resolve/89d625482edf06d545b740265482f5c8fb2cadb0/Illustrious-XL-v1.0.safetensors \
-    /comfyui/models/checkpoints/illustrious-xl.safetensors
+# Names match models.json and the workflows in the client.
+ADD --checksum=sha256:61399914175858db09b03f329a93193277a8e682077695b5ee006c12fb22be21 \
+    https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/diffusion_models/anima-turbo-v1.2.safetensors \
+    /comfyui/models/diffusion_models/anima-turbo-v1.2.safetensors
+
+ADD --checksum=sha256:cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba \
+    https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/text_encoders/qwen_3_06b_base.safetensors \
+    /comfyui/models/text_encoders/qwen_3_06b_base.safetensors
+
+ADD --checksum=sha256:a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f \
+    https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/vae/qwen_image_vae.safetensors \
+    /comfyui/models/vae/qwen_image_vae.safetensors
 
 ADD --checksum=sha256:f872d837d3c90ed2e05227bed711af5671a6fd1c9f7d7e91c911a61f155e99da \
     https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth \
