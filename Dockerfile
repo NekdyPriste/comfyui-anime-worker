@@ -1,5 +1,25 @@
 FROM runpod/worker-comfyui:5.10.0-base
 
+# Face detection and repair (FaceDetailer). comfy-node-install puts dependencies into
+# /comfyui/.venv, but the worker runs ComfyUI from /opt/venv, so install them there directly.
+ADD --checksum=sha256:717923c19b3f4bbf5250b728f1fa6b2cb72a33aed1d236ea9caf0e21ad943e5f \
+    https://huggingface.co/Bingsu/adetailer/resolve/53cc19de382014514d9d4038601d261a7faa9b7b/face_yolov8m.pt \
+    /comfyui/models/ultralytics/bbox/face_yolov8m.pt
+RUN cd /comfyui/custom_nodes \
+    && git clone -q https://github.com/ltdrdata/ComfyUI-Impact-Pack comfyui-impact-pack \
+    && git -C comfyui-impact-pack checkout -q cefd6ec120317b39b02d7ee441dca09b431014a7 \
+    && git clone -q https://github.com/ltdrdata/ComfyUI-Impact-Subpack comfyui-impact-subpack \
+    && git -C comfyui-impact-subpack checkout -q b4bf952cde06df01eb3deff27d6dc6a9fc9d464a \
+    && VIRTUAL_ENV=/opt/venv uv pip install \
+        -r comfyui-impact-pack/requirements.txt -r comfyui-impact-subpack/requirements.txt \
+        "torch==2.11.0" "torchvision==0.26.0" "transformers<5" "huggingface-hub<1.0" \
+        "opencv-python<5" "opencv-python-headless<5"
+
+# Fails the build if the nodes do not load, the detector cannot run, or torch was replaced.
+# Runs before the large downloads so that a problem shows up early.
+COPY check_nodes.py /tmp/check_nodes.py
+RUN /opt/venv/bin/python /tmp/check_nodes.py
+
 # Names match ckpt_name / model_name in the client's workflows.
 ADD --checksum=sha256:735cf3fefcbdc4f7817f53247e38b836ffd27c7641af6d8daa21d245242cb4bd \
     https://huggingface.co/OnomaAIResearch/Illustrious-XL-v1.0/resolve/89d625482edf06d545b740265482f5c8fb2cadb0/Illustrious-XL-v1.0.safetensors \
@@ -20,15 +40,3 @@ ADD --checksum=sha256:6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5
 ADD --checksum=sha256:4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1 \
     https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth \
     /comfyui/models/upscale_models/RealESRGAN_x4plus.pth
-
-ADD --checksum=sha256:717923c19b3f4bbf5250b728f1fa6b2cb72a33aed1d236ea9caf0e21ad943e5f \
-    https://huggingface.co/Bingsu/adetailer/resolve/53cc19de382014514d9d4038601d261a7faa9b7b/face_yolov8m.pt \
-    /comfyui/models/ultralytics/bbox/face_yolov8m.pt
-
-# Face detection and repair (FaceDetailer). The marker file skips an unused 375 MB model.
-RUN touch /comfyui/custom_nodes/skip_download_model \
-    && comfy-node-install comfyui-impact-pack@9.6.1 comfyui-impact-subpack@1.3.6
-
-# Fails the build if the nodes do not load, the detector cannot run, or torch was replaced.
-COPY check_nodes.py /tmp/check_nodes.py
-RUN python /tmp/check_nodes.py
