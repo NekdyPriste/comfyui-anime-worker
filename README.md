@@ -5,4 +5,4 @@ RunPod Serverless worker: `worker-comfyui` s modely přímo v image, takže nepo
 - `illustrious-xl`: Illustrious XL v1.0
 - `dreamshaper-xl-turbo`: DreamShaper XL v2.1 Turbo
 - `realvis-xl`: RealVisXL V5.0
-- upscaler RealESRGAN x4plus anime 6B
+- upscalery RealESRGAN x4plus a x4plus anime 6B

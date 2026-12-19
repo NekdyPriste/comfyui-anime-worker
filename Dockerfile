@@ -16,3 +16,7 @@ ADD --checksum=sha256:4496b36d48bfd7cfe4e5dbce3485db567bcefa2bef7238d290dbd45612
 ADD --checksum=sha256:6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80 \
     https://huggingface.co/SG161222/RealVisXL_V5.0/resolve/ac93e0dda1f6d448cae19bbfab8c5e720a5e48bc/RealVisXL_V5.0_fp16.safetensors \
     /comfyui/models/checkpoints/realvis-xl.safetensors
+
+ADD --checksum=sha256:4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1 \
+    https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth \
+    /comfyui/models/upscale_models/RealESRGAN_x4plus.pth
