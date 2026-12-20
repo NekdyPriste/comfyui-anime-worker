@@ -54,11 +54,20 @@ ADD --checksum=sha256:1a49e40a374321e27f74b18139941107120eb43c95c0923cc204b9be67
     https://civitai.com/api/download/models/263072?fileId=204606 \
     /comfyui/models/loras/film-grain-redmond.safetensors
 
-# Community anime checkpoints (Illustrious family): dense, polished illustration; tags plus short sentences.
-ADD --checksum=sha256:f116b0c78ff441467b0cdc8f1936e1ed18ea31e9997c7b132b1b8db533f0bd04 \
-    https://huggingface.co/LyliaEngine/waiIllustriousSDXL_v170/resolve/5ef4e2da7173a160ad04aebcaa2fdcd6d20ed792/waiIllustriousSDXL_v170.safetensors \
-    /comfyui/models/checkpoints/wai-illustrious-v17.safetensors
+# Z-Image (6B, Apache 2.0): natural-language prompts, strong composition and detail. Turbo for general scenes
+# and photos, Z-Anime Base as the anime fine-tune. Both share the text encoder and the VAE.
+ADD --checksum=sha256:2407613050b809ffdff18a4ac99af83ea6b95443ecebdf80e064a79c825574a6 \
+    https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/diffusion_models/z_image_turbo_bf16.safetensors \
+    /comfyui/models/diffusion_models/z_image_turbo_bf16.safetensors
 
-ADD --checksum=sha256:6681e8e4b134c81f16533acedb0d406d7e5e366e1624b4105178c64d00b05d51 \
-    https://huggingface.co/Laxhar/noobai-XL-1.1/resolve/814a274af2b8097c0828819d561ec74c7d0c6cea/NoobAI-XL-v1.1.safetensors \
-    /comfyui/models/checkpoints/noobai-xl-v1.1.safetensors
+ADD --checksum=sha256:3012b73377b234d47b932809a9ed596fb57fd57f901dd71c0ecb13d835463518 \
+    https://huggingface.co/SeeSee21/Z-Anime/resolve/5ae02cc517391bc391363803f828f6069940cdcb/diffusion_models/z-anime-base-bf16.safetensors \
+    /comfyui/models/diffusion_models/z-anime-base-bf16.safetensors
+
+ADD --checksum=sha256:72450b19758172c5a7273cf7de729d1c17e7f434a104a00167624cba94f68f15 \
+    https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors \
+    /comfyui/models/text_encoders/qwen_3_4b_fp8_mixed.safetensors
+
+ADD --checksum=sha256:afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38 \
+    https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors \
+    /comfyui/models/vae/ae.safetensors
