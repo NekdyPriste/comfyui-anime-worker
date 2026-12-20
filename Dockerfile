@@ -54,19 +54,6 @@ ADD --checksum=sha256:1a49e40a374321e27f74b18139941107120eb43c95c0923cc204b9be67
     https://civitai.com/api/download/models/263072?fileId=204606 \
     /comfyui/models/loras/film-grain-redmond.safetensors
 
-# Qwen-Image 2512 with the 8-step Lightning LoRA: follows composition and scene prompts far better than SDXL.
-ADD --checksum=sha256:5dc80554d5d83390046a2f4a94ece06afb7700bf7b0aaf8bde9769793875876b \
-    https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/1f12b17be14c89b026c51a91d67c32f84bb047bc/split_files/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors \
-    /comfyui/models/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors
-
-ADD --checksum=sha256:cb5636d852a0ea6a9075ab1bef496c0db7aef13c02350571e388aea959c5c0b4 \
-    https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/1f12b17be14c89b026c51a91d67c32f84bb047bc/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors \
-    /comfyui/models/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors
-
-ADD --checksum=sha256:b48fb1a8edd939354579c1cf0b403c92f28879b32dddbaaa91b9d424bfc72081 \
-    https://huggingface.co/lightx2v/Qwen-Image-2512-Lightning/resolve/4609161e308ce82018a42c2a0c9b107e865bb751/Qwen-Image-2512-Lightning-8steps-V1.0-bf16.safetensors \
-    /comfyui/models/loras/qwen-image-2512-lightning-8steps.safetensors
-
 # Community anime checkpoints (Illustrious family): dense, polished illustration; tags plus short sentences.
 ADD --checksum=sha256:f116b0c78ff441467b0cdc8f1936e1ed18ea31e9997c7b132b1b8db533f0bd04 \
     https://huggingface.co/LyliaEngine/waiIllustriousSDXL_v170/resolve/5ef4e2da7173a160ad04aebcaa2fdcd6d20ed792/waiIllustriousSDXL_v170.safetensors \
