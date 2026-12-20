@@ -2,9 +2,8 @@
 
 RunPod Serverless worker: `worker-comfyui` s modely přímo v image, takže nepotřebuje Network Volume.
 
-- `anima-turbo-v1.2`: Anima Turbo (nekomerční licence CircleStone Labs)
-- `dreamshaper-xl-turbo`: DreamShaper XL v2.1 Turbo
+- `qwen_image_2512`: Qwen-Image 2512 (Apache 2.0) s 8krokovou Lightning LoRA
 - `realvis-xl`: RealVisXL V5.0
-- upscalery RealESRGAN x4plus a x4plus anime 6B
+- `triple-headed-monkeys-xl`: Triple Headed Monkey XL
+- upscalery RealESRGAN x4plus a 4x-UltraSharp
 - detektor obličejů face_yolov8m a uzly Impact Pack (FaceDetailer)
-- LoRA pro Animu: Highres/Aesthetic Boost a Detail Tweaker

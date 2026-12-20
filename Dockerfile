@@ -25,25 +25,9 @@ COPY check_nodes.py /tmp/check_nodes.py
 RUN /opt/venv/bin/python /tmp/check_nodes.py
 
 # Names match models.json and the workflows in the client.
-ADD --checksum=sha256:61399914175858db09b03f329a93193277a8e682077695b5ee006c12fb22be21 \
-    https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/diffusion_models/anima-turbo-v1.2.safetensors \
-    /comfyui/models/diffusion_models/anima-turbo-v1.2.safetensors
-
-ADD --checksum=sha256:cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba \
-    https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/text_encoders/qwen_3_06b_base.safetensors \
-    /comfyui/models/text_encoders/qwen_3_06b_base.safetensors
-
 ADD --checksum=sha256:a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f \
     https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/vae/qwen_image_vae.safetensors \
     /comfyui/models/vae/qwen_image_vae.safetensors
-
-ADD --checksum=sha256:f872d837d3c90ed2e05227bed711af5671a6fd1c9f7d7e91c911a61f155e99da \
-    https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth \
-    /comfyui/models/upscale_models/RealESRGAN_x4plus_anime_6B.pth
-
-ADD --checksum=sha256:4496b36d48bfd7cfe4e5dbce3485db567bcefa2bef7238d290dbd45612125083 \
-    https://huggingface.co/Lykon/dreamshaper-xl-v2-turbo/resolve/f70ad5bce436c640d23fc02cd0a6ccc787280b6e/DreamShaperXL_Turbo_v2_1.safetensors \
-    /comfyui/models/checkpoints/dreamshaper-xl-turbo.safetensors
 
 ADD --checksum=sha256:6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80 \
     https://huggingface.co/SG161222/RealVisXL_V5.0/resolve/ac93e0dda1f6d448cae19bbfab8c5e720a5e48bc/RealVisXL_V5.0_fp16.safetensors \
@@ -61,18 +45,6 @@ ADD --checksum=sha256:a5812231fc936b42af08a5edba784195495d303d5b3248c24489ef0c40
     https://huggingface.co/uwg/upscaler/resolve/main/ESRGAN/4x-UltraSharp.pth \
     /comfyui/models/upscale_models/4x-UltraSharp.pth
 
-ADD --checksum=sha256:c2a1a3eaa13d4c107dc7e00c3fe830cab427aa026362740ea094745b3422a331 \
-    https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0/resolve/main/Illustrious-XL-v2.0.safetensors \
-    /comfyui/models/checkpoints/illustrious-xl-v2.0.safetensors
-
-# LoRAs for Anima; files are identical to the authors' releases on Civitai (2540444, 2620171).
-ADD --checksum=sha256:db5b2dcc4e1afa215058b7a85fb9377124c2e9aabd48c25e595af7199207c299 \
-    https://huggingface.co/LyliaEngine/anima-highres-aesthetic-boost/resolve/cad5edba32e050e8d654f3bbfe5424dc086d912e/anima-highres-aesthetic-boost.safetensors \
-    /comfyui/models/loras/anima-highres-aesthetic-boost.safetensors
-ADD --checksum=sha256:aaaca6107e97bf98d03482464583a0d89fbf14acec8e01685682f11a02915d22 \
-    https://huggingface.co/Sybamboo/anima-detail-tweaker-backup/resolve/26d42bde3fb67d621229bbb2975c8c2f725b995a/loras/anima_context_detailer_base10.safetensors \
-    /comfyui/models/loras/anima_context_detailer_base10.safetensors
-
 # SDXL detail and film-grain LoRAs (Detail Tweaker XL, FilmGrain.Redmond).
 ADD --checksum=sha256:0d9bd1b873a7863e128b4672e3e245838858f71469a3cec58123c16c06f83bd7 \
     https://civitai.com/api/download/models/135867?fileId=99264 \
@@ -81,3 +53,16 @@ ADD --checksum=sha256:0d9bd1b873a7863e128b4672e3e245838858f71469a3cec58123c16c06
 ADD --checksum=sha256:1a49e40a374321e27f74b18139941107120eb43c95c0923cc204b9be675fade4 \
     https://civitai.com/api/download/models/263072?fileId=204606 \
     /comfyui/models/loras/film-grain-redmond.safetensors
+
+# Qwen-Image 2512 with the 8-step Lightning LoRA: follows composition and scene prompts far better than SDXL.
+ADD --checksum=sha256:5dc80554d5d83390046a2f4a94ece06afb7700bf7b0aaf8bde9769793875876b \
+    https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/1f12b17be14c89b026c51a91d67c32f84bb047bc/split_files/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors \
+    /comfyui/models/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors
+
+ADD --checksum=sha256:cb5636d852a0ea6a9075ab1bef496c0db7aef13c02350571e388aea959c5c0b4 \
+    https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/1f12b17be14c89b026c51a91d67c32f84bb047bc/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors \
+    /comfyui/models/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors
+
+ADD --checksum=sha256:b48fb1a8edd939354579c1cf0b403c92f28879b32dddbaaa91b9d424bfc72081 \
+    https://huggingface.co/lightx2v/Qwen-Image-2512-Lightning/resolve/4609161e308ce82018a42c2a0c9b107e865bb751/Qwen-Image-2512-Lightning-8steps-V1.0-bf16.safetensors \
+    /comfyui/models/loras/qwen-image-2512-lightning-8steps.safetensors
