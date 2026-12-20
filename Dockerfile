@@ -66,3 +66,12 @@ ADD --checksum=sha256:cb5636d852a0ea6a9075ab1bef496c0db7aef13c02350571e388aea959
 ADD --checksum=sha256:b48fb1a8edd939354579c1cf0b403c92f28879b32dddbaaa91b9d424bfc72081 \
     https://huggingface.co/lightx2v/Qwen-Image-2512-Lightning/resolve/4609161e308ce82018a42c2a0c9b107e865bb751/Qwen-Image-2512-Lightning-8steps-V1.0-bf16.safetensors \
     /comfyui/models/loras/qwen-image-2512-lightning-8steps.safetensors
+
+# Community anime checkpoints (Illustrious family): dense, polished illustration; tags plus short sentences.
+ADD --checksum=sha256:f116b0c78ff441467b0cdc8f1936e1ed18ea31e9997c7b132b1b8db533f0bd04 \
+    https://huggingface.co/LyliaEngine/waiIllustriousSDXL_v170/resolve/5ef4e2da7173a160ad04aebcaa2fdcd6d20ed792/waiIllustriousSDXL_v170.safetensors \
+    /comfyui/models/checkpoints/wai-illustrious-v17.safetensors
+
+ADD --checksum=sha256:6681e8e4b134c81f16533acedb0d406d7e5e366e1624b4105178c64d00b05d51 \
+    https://huggingface.co/Laxhar/noobai-XL-1.1/resolve/814a274af2b8097c0828819d561ec74c7d0c6cea/NoobAI-XL-v1.1.safetensors \
+    /comfyui/models/checkpoints/noobai-xl-v1.1.safetensors
