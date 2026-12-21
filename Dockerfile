@@ -29,10 +29,6 @@ ADD --checksum=sha256:a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e
     https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/vae/qwen_image_vae.safetensors \
     /comfyui/models/vae/qwen_image_vae.safetensors
 
-ADD --checksum=sha256:6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80 \
-    https://huggingface.co/SG161222/RealVisXL_V5.0/resolve/ac93e0dda1f6d448cae19bbfab8c5e720a5e48bc/RealVisXL_V5.0_fp16.safetensors \
-    /comfyui/models/checkpoints/realvis-xl.safetensors
-
 ADD --checksum=sha256:988660ccfd683913b12d76a533602a12c25ad8e9a9b2d8c0fa80414ced6d15a5 \
     https://civitai.com/api/download/models/268085?fileId=209113 \
     /comfyui/models/checkpoints/triple-headed-monkeys-xl.safetensors
@@ -67,10 +63,6 @@ ADD --checksum=sha256:eb4dd8c612cfd10f64f25b057e6e6bbcb5737c94a7372177e456dbf757
 ADD --checksum=sha256:54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094 \
     https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/text_encoders/qwen3vl_4b_fp8_scaled.safetensors \
     /comfyui/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors
-
-ADD --checksum=sha256:ca42107783d9e517c5d62cb9a9db9ab2ba4887d90e9dad97a9d1a7fe6ff14c56 \
-    https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/loras/krea2_retroanime.safetensors \
-    /comfyui/models/loras/krea2_retroanime.safetensors
 
 ADD --checksum=sha256:a779c14435949eabae9ce0bface4320cad6672ef3547e8489107e3498d65e871 \
     https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/loras/krea2_neondrip.safetensors \
