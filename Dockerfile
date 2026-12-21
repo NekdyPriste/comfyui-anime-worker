@@ -66,3 +66,20 @@ ADD --checksum=sha256:361505e210ec03c406d2685588732dc9ffb902d510bf46f3cecaa54637
 ADD --checksum=sha256:8b9d0b5df5cedcec3fea64214ac5a25487b42e391c5d2cf89336ac7a60b3bf26 \
     https://civitai.com/api/download/models/560995?fileId=476944 \
     /comfyui/models/loras/epic-fantasy-xl.safetensors
+
+# Krea 2 Turbo (reuses qwen_image_vae above) with two style LoRAs.
+ADD --checksum=sha256:eb4dd8c612cfd10f64f25b057e6e6bbcb5737c94a7372177e456dbf7579502f1 \
+    https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/diffusion_models/krea2_turbo_fp8_scaled.safetensors \
+    /comfyui/models/diffusion_models/krea2_turbo_fp8_scaled.safetensors
+
+ADD --checksum=sha256:54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094 \
+    https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/text_encoders/qwen3vl_4b_fp8_scaled.safetensors \
+    /comfyui/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors
+
+ADD --checksum=sha256:ca42107783d9e517c5d62cb9a9db9ab2ba4887d90e9dad97a9d1a7fe6ff14c56 \
+    https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/loras/krea2_retroanime.safetensors \
+    /comfyui/models/loras/krea2_retroanime.safetensors
+
+ADD --checksum=sha256:831d0eb2f2acb9007714cb0de9ae0ea91e71b413d24bd08d5db77763c5d1e258 \
+    https://civitai.com/api/download/models/3510320?fileId=3425531 \
+    /comfyui/models/loras/krea2_liquidchrome.safetensors
