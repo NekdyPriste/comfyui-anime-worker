@@ -72,3 +72,12 @@ ADD --checksum=sha256:a779c14435949eabae9ce0bface4320cad6672ef3547e8489107e3498d
 ADD --checksum=sha256:8e91b68084b53a7fc44ed2a3756d821e355ac1a7b6fe29be760c1db532f3d88a \
     https://huggingface.co/Comfy-Org/flux1-dev/resolve/10cf201a3d49f7ff4de84d6a97d6a32cdfa8cb86/flux1-dev-fp8.safetensors \
     /comfyui/models/checkpoints/flux1-dev-fp8.safetensors
+
+# Anime style LoRAs for Flux.1 dev.
+ADD --checksum=sha256:dc3d47959468db3d40a6c350cbef14b067e9318e159fc0de9b90242b6e2c2116 \
+    https://huggingface.co/alfredplpl/flux.1-dev-modern-anime-lora/resolve/679f9d36a60d8dfc90fdbf74fabd1d1cd53f57ed/modern-anime-lora-2.safetensors \
+    /comfyui/models/loras/flux-modern-anime.safetensors
+
+ADD --checksum=sha256:7c6756d0d2a14d70af44d9ae8063b71a2d6a25ede0cb2447aab358871421383a \
+    https://huggingface.co/strangerzonehf/Flux-Animex-v2-LoRA/resolve/a6efff529976ed297d5d81d4c8018c947cd9b637/Animex.safetensors \
+    /comfyui/models/loras/flux-animex.safetensors
