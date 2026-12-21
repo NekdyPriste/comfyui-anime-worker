@@ -75,3 +75,8 @@ ADD --checksum=sha256:ca42107783d9e517c5d62cb9a9db9ab2ba4887d90e9dad97a9d1a7fe6f
 ADD --checksum=sha256:a779c14435949eabae9ce0bface4320cad6672ef3547e8489107e3498d65e871 \
     https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/loras/krea2_neondrip.safetensors \
     /comfyui/models/loras/krea2_neondrip.safetensors
+
+# Flux.1 dev (fp8, text encoders and VAE included in the one file). Non-commercial licence.
+ADD --checksum=sha256:8e91b68084b53a7fc44ed2a3756d821e355ac1a7b6fe29be760c1db532f3d88a \
+    https://huggingface.co/Comfy-Org/flux1-dev/resolve/10cf201a3d49f7ff4de84d6a97d6a32cdfa8cb86/flux1-dev-fp8.safetensors \
+    /comfyui/models/checkpoints/flux1-dev-fp8.safetensors

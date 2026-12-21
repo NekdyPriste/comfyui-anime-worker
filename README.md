@@ -2,6 +2,7 @@
 
 RunPod Serverless worker: `worker-comfyui` s modely přímo v image, takže nepotřebuje Network Volume.
 
+- `flux1-dev-fp8`: Flux.1 dev (nekomerční licence)
 - `krea2_turbo`: Krea 2 Turbo s doplňky retroanime a neondrip
 - LoRA Epic Fantasy Style pro SDXL
 - `realvis-xl`: RealVisXL V5.0
