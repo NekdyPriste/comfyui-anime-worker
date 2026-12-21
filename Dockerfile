@@ -54,15 +54,7 @@ ADD --checksum=sha256:1a49e40a374321e27f74b18139941107120eb43c95c0923cc204b9be67
     https://civitai.com/api/download/models/263072?fileId=204606 \
     /comfyui/models/loras/film-grain-redmond.safetensors
 
-# Pony Diffusion V6 XL and the Epic Fantasy style LoRA (Pony and SDXL variants), from Civitai 257749 and 470073.
-ADD --checksum=sha256:67ab2fd8ec439a89b3fedb15cc65f54336af163c7eb5e4f2acc98f090a29b0b3 \
-    https://civitai.com/api/download/models/290640?fileId=228616 \
-    /comfyui/models/checkpoints/pony-diffusion-v6-xl.safetensors
-
-ADD --checksum=sha256:361505e210ec03c406d2685588732dc9ffb902d510bf46f3cecaa54637ce0722 \
-    https://civitai.com/api/download/models/522995?fileId=441187 \
-    /comfyui/models/loras/epic-fantasy-pony.safetensors
-
+# Epic Fantasy style LoRA for SDXL (Civitai 470073).
 ADD --checksum=sha256:8b9d0b5df5cedcec3fea64214ac5a25487b42e391c5d2cf89336ac7a60b3bf26 \
     https://civitai.com/api/download/models/560995?fileId=476944 \
     /comfyui/models/loras/epic-fantasy-xl.safetensors
@@ -79,3 +71,7 @@ ADD --checksum=sha256:54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974c
 ADD --checksum=sha256:ca42107783d9e517c5d62cb9a9db9ab2ba4887d90e9dad97a9d1a7fe6ff14c56 \
     https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/loras/krea2_retroanime.safetensors \
     /comfyui/models/loras/krea2_retroanime.safetensors
+
+ADD --checksum=sha256:a779c14435949eabae9ce0bface4320cad6672ef3547e8489107e3498d65e871 \
+    https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/loras/krea2_neondrip.safetensors \
+    /comfyui/models/loras/krea2_neondrip.safetensors
